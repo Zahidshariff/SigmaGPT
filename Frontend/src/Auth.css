@@ -1,0 +1,72 @@
+.authContainer {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #202123;
+}
+
+.authBox {
+  width: 100%;
+  max-width: 450px;
+  padding: 35px;
+  background: #343541;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.authBox h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.authBox input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: #40414f;
+  color: white;
+  font-size: 16px;
+}
+
+.authBox input::placeholder {
+  color: #b4b4b4;
+}
+
+.authBox button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #10a37f;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.authBox button:hover {
+  background: #0d8b6c;
+}
+
+.authBox p {
+  color: white;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.authBox a {
+  color: #10a37f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.authBox a:hover {
+  text-decoration: underline;
+}

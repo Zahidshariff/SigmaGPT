@@ -1,28 +1,32 @@
 import "dotenv/config";
+import OpenAI from "openai";
 
-const getOpenAIAPIResponse = async(message) => {
-    const options = {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
-        },
-        body: JSON.stringify({
-            model: "gpt-4o-mini",
-            messages: [{
-                role: "user",
-                content: message
-            }]
-        })
-    };
+const client = new OpenAI({
+  apiKey: process.env.OPENROUTER_API_KEY,
+  baseURL: "https://openrouter.ai/api/v1",
+  defaultHeaders: {
+    "HTTP-Referer": "http://localhost:5173",
+    "X-Title": "SigmaGPT"
+  }
+});
 
-    try {
-        const response = await fetch("https://api.openai.com/v1/chat/completions", options);
-        const data = await response.json();
-        return data.choices[0].message.content; //reply
-    } catch(err) {
-        console.log(err);
+const getOpenAIAPIResponse = async (message) => {
+  try {
+    const completion = await client.chat.completions.create({
+  model: "meta-llama/llama-3.1-8b-instruct",
+  messages: [
+    {
+      role: "user",
+      content: message
     }
-}
+  ]
+});
+
+    return completion.choices[0].message.content;
+  } catch (err) {
+    console.error("OpenRouter Error:", err);
+    return "OpenRouter API Error";
+  }
+};
 
 export default getOpenAIAPIResponse;

@@ -4,122 +4,485 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
 }
 
-/* navbar */
-
+/* Navbar */
 .navbar {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(33, 33, 33, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    flex-shrink: 0;
+    min-height: 64px;
 }
 
-.navbar span {
-    margin: 1rem 2rem;
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 50px;
+}
+
+.navbar-menu-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: transparent;
+    color: #ececec;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navbar-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ececec;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, #10a37f, #0d8b6c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 50px;
+    justify-content: flex-end;
+}
+
+/* Theme Toggle Button - Simple */
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #b4b4b4;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: rotate(30deg);
+    border-color: #10a37f;
+}
+
+.theme-toggle-btn .fa-sun {
+    color: #ffd700;
+}
+
+.theme-toggle-btn .fa-moon {
+    color: #b4b4b4;
 }
 
 .userIconDiv {
-    margin: 1rem 2rem;
+    cursor: pointer;
 }
 
 .userIcon {
-    background-color: #339cff;
-    height: 25px;
-    width: 25px;
+    background: linear-gradient(135deg, #339cff, #4aafff);
+    height: 38px;
+    width: 38px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: all 0.3s;
+    font-size: 16px;
 }
 
-/* chat input */
+.userIcon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(51, 156, 255, 0.3);
+}
+
+.userIcon i {
+    color: white;
+}
+
+/* Chat Content Wrapper */
+.chat-content {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Welcome Message */
+.welcome-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.welcome-title {
+    color: #ececec;
+    font-size: 2.5rem;
+    font-weight: 500;
+    opacity: 0.5;
+    text-align: center;
+}
+
+/* Chat Input Area */
 .chatInput {
     width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    padding: 16px 20px 20px;
+    flex-shrink: 0;
+    background: linear-gradient(to top, rgba(33, 33, 33, 0.95), transparent);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .inputBox {
     width: 100%;
     position: relative;
-    max-width: 700px;
+    max-width: 800px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
 }
 
-input {
+.inputBox input {
     width: 100%;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     background-color: rgba(255, 255, 255, 0.05);
-    padding: 20px;
-    font-size: 0.8rem;
+    padding: 14px 100px 14px 20px;
+    font-size: 0.95rem;
     border-radius: 14px;
-    box-shadow: rgba(0, 0, 0, 0.05) 0 54px 55px,
-                rgba(0, 0, 0, 0.05) 0 -12px 30px,
-                rgba(0, 0, 0, 0.05) 0 4px 6px,
-                rgba(0, 0, 0, 0.05) 0 12px 3px,
-                rgba(0, 0, 0, 0.05) 0 -3px 5px;
+    color: #ececec;
+    outline: none;
+    transition: all 0.3s ease;
 }
 
-input:focus {
-    outline: none;
+.inputBox input:focus {
+    border-color: #10a37f;
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.1);
+}
+
+.inputBox input::placeholder {
+    color: #888;
 }
 
 #submit {
     cursor: pointer;
-    height: 35px;
-    width: 35px;
-    font-size: 20px;
+    height: 40px;
+    width: 40px;
+    font-size: 18px;
     position: absolute;
-    right: 15px;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
+    color: #b4b4b4;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
 }
 
-#submit i:hover {
-    color: #fff;
+#submit:hover {
+    color: #10a37f;
+    background: rgba(16, 163, 127, 0.1);
 }
 
 .info {
-    font-size: 0.8rem;
-    padding: 0.5rem;
-    color: #b4b4b4;
+    font-size: 0.75rem;
+    padding: 10px 0 0 0;
+    color: #888;
+    text-align: center;
+    max-width: 600px;
 }
 
-/* dropdown css */
-
+/* Dropdown */
 .dropDown {
     position: absolute;
-    top: 4rem;
-    right: 4rem;
-    width: 150px;
-
-    background-color: #323232;
-    padding: 0.3rem 0.5rem;
-    border-radius: 6px;
-    text-align: left;
+    top: 70px;
+    right: 20px;
+    width: 160px;
+    background-color: #2d2d2d;
+    padding: 6px 0;
+    border-radius: 10px;
     z-index: 1000;
-    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .dropDownItem {
     font-size: 0.9rem;
-    margin: 0.3rem 0rem;
-    padding: 0.5rem 0.2rem;
+    padding: 10px 16px;
     cursor: pointer;
+    color: #ececec;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-
 .dropDownItem:hover {
-    background-color: rgba(180, 180, 180, 0.1);
-    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dropDownItem i {
+    width: 18px;
+    color: #b4b4b4;
+}
+
+.dropDownItem:hover i {
+    color: #fff;
+}
+
+/* Loading Spinner */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+/* ======================== */
+/* LIGHT THEME */
+/* ======================== */
+.chatWindow.light {
+    background-color: #f5f5f5;
+}
+
+.chatWindow.light .navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.chatWindow.light .app-title {
+    background: linear-gradient(135deg, #10a37f, #0d8b6c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.chatWindow.light .welcome-title {
+    color: #333;
+    opacity: 0.6;
+}
+
+.chatWindow.light .inputBox input {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-color: #e0e0e0;
+}
+
+.chatWindow.light .inputBox input:focus {
+    border-color: #10a37f;
+    background-color: #ffffff;
+}
+
+.chatWindow.light .inputBox input::placeholder {
+    color: #999;
+}
+
+.chatWindow.light .info {
+    color: #888;
+}
+
+.chatWindow.light .dropDown {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+}
+
+.chatWindow.light .dropDownItem {
+    color: #1a1a1a;
+}
+
+.chatWindow.light .dropDownItem:hover {
+    background-color: #f0f0f0;
+}
+
+.chatWindow.light .navbar-menu-btn {
+    border-color: #d0d0d0;
+    color: #1a1a1a;
+}
+
+.chatWindow.light .navbar-menu-btn:hover {
+    background: #f0f0f0;
+}
+
+.chatWindow.light .userIcon {
+    background: linear-gradient(135deg, #10a37f, #0d8b6c);
+}
+
+.chatWindow.light .chatInput {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.95), transparent);
+    border-top: 1px solid #e0e0e0;
+}
+
+.chatWindow.light .theme-toggle-btn {
+    border-color: #d0d0d0;
+    color: #666;
+}
+
+.chatWindow.light .theme-toggle-btn:hover {
+    background: #f0f0f0;
+    border-color: #10a37f;
+}
+
+/* ======================== */
+/* DARK THEME */
+/* ======================== */
+.chatWindow.dark {
+    background-color: #212121;
+}
+
+.chatWindow.dark .navbar {
+    background-color: rgba(33, 33, 33, 0.95);
+}
+
+.chatWindow.dark .theme-toggle-btn {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.chatWindow.dark .theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.chatWindow.dark .dropDown {
+    background-color: #2d2d2d;
+}
+
+/* ======================== */
+/* RESPONSIVE */
+/* ======================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 16px;
+        min-height: 56px;
+    }
+    
+    .app-title {
+        font-size: 1.1rem;
+    }
+    
+    .theme-toggle-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+    
+    .userIcon {
+        height: 34px;
+        width: 34px;
+        font-size: 14px;
+    }
+    
+    .inputBox input {
+        padding: 12px 90px 12px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .welcome-title {
+        font-size: 1.8rem;
+    }
+    
+    .chatInput {
+        padding: 12px 16px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 8px 12px;
+        min-height: 48px;
+    }
+    
+    .app-title {
+        font-size: 1rem;
+    }
+    
+    .navbar-menu-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+    
+    .theme-toggle-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+    
+    .userIcon {
+        height: 30px;
+        width: 30px;
+        font-size: 12px;
+    }
+    
+    .inputBox input {
+        padding: 10px 80px 10px 14px;
+        font-size: 0.85rem;
+        border-radius: 10px;
+    }
+    
+    #submit {
+        height: 34px;
+        width: 34px;
+        font-size: 16px;
+        right: 6px;
+    }
+    
+    .welcome-title {
+        font-size: 1.4rem;
+    }
+    
+    .dropDown {
+        top: 55px;
+        right: 12px;
+        width: 140px;
+    }
+    
+    .dropDownItem {
+        font-size: 0.8rem;
+        padding: 8px 14px;
+    }
+    
+    .chatInput {
+        padding: 10px 12px 14px;
+    }
 }
